@@ -10,7 +10,6 @@ body{
     background:#111;
     color:white;
     font-family:Arial, sans-serif;
-    height:100vh;
     overflow:hidden;
 }
 
@@ -19,7 +18,7 @@ body{
     height:100vh;
 }
 
-/* LEFT SIDE */
+/* LEFT COLUMN */
 
 .left-column{
     width:25%;
@@ -67,19 +66,20 @@ h2{
     color:#f0c040;
 }
 
-/* RIGHT SIDE */
+/* POSTER AREA */
 
 .poster-area{
     width:75%;
-    background:#000;
+    background:#111;
     display:flex;
-    justify-content:center;
+    justify-content:flex-start;
     align-items:center;
+    overflow:hidden;
 }
 
 .poster{
-    max-height:98vh;
-    max-width:98%;
+    height:100vh;
+    width:auto;
     object-fit:contain;
 }
 
@@ -90,27 +90,29 @@ h2{
 
 <div class="container">
 
-    <div class="left-column">
+<div class="left-column">
 
-        <div class="header">
-            <img src="images/perranporth rugby Logo no background.png">
-        </div>
+<div class="header">
+<img src="images/perranporth rugby Logo no background.png">
+</div>
 
-        <div class="news">
-            <h2>Club News & Events</h2>
-            <img src="club-news-events/PerranvNewquay.jpg">
-        </div>
+<div class="news">
+<h2>Club News & Events</h2>
+<img src="club-news-events/PerranvNewquay.jpg">
+</div>
 
-        <div class="sponsors">
-            <h2>Sponsors</h2>
-            <img src="sponsors/Sponsors.jpg">
-        </div>
+<div class="sponsors">
+<h2>Sponsors</h2>
+<img src="sponsors/Sponsors.jpg">
+</div>
 
-    </div>
+</div>
 
-    <div class="poster-area">
-        <img class="poster" src="posters/Christmas Social.jpg">
-    </div>
+<div class="poster-area">
+
+<img class="poster" src="posters/Christmas Social.jpg">
+
+</div>
 
 </div>
 
