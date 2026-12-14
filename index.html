@@ -11,49 +11,49 @@ body{
     color:white;
     font-family:Arial, sans-serif;
     height:100vh;
+    overflow:hidden;
 }
 
 .header{
-    height:20vh;
+    height:18vh;
     background:#333;
-    position:relative;
     display:flex;
     align-items:center;
     padding-left:30px;
 }
 
 .header img{
-    max-height:100px;
+    max-height:140px;
 }
 
 .main{
-    height:100vh;
+    height:82vh;
     display:flex;
 }
 
 .left-column{
-    width:60;
+    width:20%;
     display:flex;
     flex-direction:column;
 }
 
 .news{
-    height:60%;
+    height:65%;
     background:#1f1f1f;
     padding:10px;
     box-sizing:border-box;
 }
 
 .sponsors{
-    height:40%;
+    height:35%;
     background:#2a2a2a;
     padding:10px;
     box-sizing:border-box;
 }
 
 .right-column{
-    width:65%;
-    background:#000;
+    width:80%;
+    background:#111;
     display:flex;
     justify-content:center;
     align-items:center;
@@ -67,8 +67,9 @@ body{
 }
 
 .poster{
-    max-height:95%;
-    max-width:95%;
+    height:95%;
+    width:auto;
+    object-fit:contain;
 }
 
 h2{
@@ -83,32 +84,28 @@ h2{
 <body>
 
 <div class="header">
-
-<img src="images/perranporth rugby Logo no background.png">
-
+    <img src="images/perranporth rugby Logo no background.png">
 </div>
 
 <div class="main">
 
-<div class="left-column">
+    <div class="left-column">
 
-<div class="news">
-<h2>Club News & Events</h2>
-<img src="club-news-events/PerranvNewquay.jpg">
-</div>
+        <div class="news">
+            <h2>Club News & Events</h2>
+            <img src="club-news-events/PerranvNewquay.jpg">
+        </div>
 
-<div class="sponsors">
-<h2>Sponsors</h2>
-<img src="sponsors/Sponsors.jpg">
-</div>
+        <div class="sponsors">
+            <h2>Sponsors</h2>
+            <img src="sponsors/Sponsors.jpg">
+        </div>
 
-</div>
+    </div>
 
-<div class="right-column">
-
-<img class="poster" src="posters/Christmas Social.jpg">
-
-</div>
+    <div class="right-column">
+        <img class="poster" src="posters/Christmas Social.jpg">
+    </div>
 
 </div>
 
