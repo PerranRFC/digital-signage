@@ -14,49 +14,44 @@ body{
     overflow:hidden;
 }
 
-.header{
-    height:18vh;
-    background:#333;
+.container{
     display:flex;
-    align-items:center;
-    padding-left:30px;
+    height:100vh;
 }
 
-.header img{
-    max-height:140px;
-}
-
-.main{
-    height:82vh;
-    display:flex;
-}
+/* LEFT SIDE */
 
 .left-column{
-    width:20%;
+    width:25%;
     display:flex;
     flex-direction:column;
 }
 
+.header{
+    height:20%;
+    background:#333;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.header img{
+    max-width:90%;
+    max-height:90%;
+}
+
 .news{
-    height:65%;
+    height:60%;
     background:#1f1f1f;
     padding:10px;
     box-sizing:border-box;
 }
 
 .sponsors{
-    height:35%;
+    height:20%;
     background:#2a2a2a;
     padding:10px;
     box-sizing:border-box;
-}
-
-.right-column{
-    width:80%;
-    background:#111;
-    display:flex;
-    justify-content:center;
-    align-items:center;
 }
 
 .news img,
@@ -66,16 +61,26 @@ body{
     object-fit:contain;
 }
 
-.poster{
-    height:95%;
-    width:auto;
-    object-fit:contain;
-}
-
 h2{
     margin-top:0;
     text-align:center;
     color:#f0c040;
+}
+
+/* RIGHT SIDE */
+
+.poster-area{
+    width:75%;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.poster{
+    max-height:98vh;
+    max-width:98%;
+    object-fit:contain;
 }
 
 </style>
@@ -83,13 +88,13 @@ h2{
 
 <body>
 
-<div class="header">
-    <img src="images/perranporth rugby Logo no background.png">
-</div>
-
-<div class="main">
+<div class="container">
 
     <div class="left-column">
+
+        <div class="header">
+            <img src="images/perranporth rugby Logo no background.png">
+        </div>
 
         <div class="news">
             <h2>Club News & Events</h2>
@@ -103,7 +108,7 @@ h2{
 
     </div>
 
-    <div class="right-column">
+    <div class="poster-area">
         <img class="poster" src="posters/Christmas Social.jpg">
     </div>
 
