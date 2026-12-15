@@ -1,8 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>PERRAN RFC Digital Signage</title>
+<title>PERRANPORTH RFC Digital Signage</title>
 
 <style>
 
@@ -25,11 +27,7 @@ body{
     display:grid;
 
     grid-template-columns:60% 40%;
-
-    grid-template-rows:
-    12%
-    12%
-    76%;
+    grid-template-rows:12% 12% 76%;
 
     grid-template-areas:
     "header poster"
@@ -56,16 +54,17 @@ body{
 }
 
 .title{
+    color:#ffd700;
     font-size:2.2rem;
     font-weight:bold;
-    color:#ffd700;
 }
 
-/* MATCH BANNER */
+/* MATCH */
 
 .match{
     grid-area:match;
     background:#0d5d1f;
+
     color:#ffd700;
 
     display:flex;
@@ -73,27 +72,24 @@ body{
     align-items:center;
 
     text-align:center;
+
     font-size:2rem;
     font-weight:bold;
-
-    padding:10px;
 }
 
-/* MAIN LOWER AREA */
+/* MAIN AREA */
 
 .main{
     grid-area:main;
 
     display:grid;
-
     grid-template-columns:70% 30%;
 
-    background:gold;
-
     gap:2px;
+    background:gold;
 }
 
-/* CLUB PHOTOS */
+/* PHOTOS */
 
 .photos{
     background:#0d5d1f;
@@ -111,12 +107,12 @@ body{
 .news{
     background:#0d5d1f;
     padding:20px;
-    border-right:20px solid gold;
 }
+
 .news h2{
     color:#ffd700;
-    margin-bottom:20px;
     text-align:center;
+    margin-bottom:20px;
 }
 
 .news ul{
@@ -124,8 +120,8 @@ body{
 }
 
 .news li{
-    margin-bottom:15px;
     font-size:1.3rem;
+    margin-bottom:15px;
 }
 
 /* POSTER */
@@ -154,7 +150,8 @@ body{
 
         <img
         src="images/perranporth rugby Logo no background.png"
-        class="logo">
+        class="logo"
+        alt="Perran RFC Logo">
 
         <div class="title">
             PERRANPORTH RFC
@@ -178,6 +175,7 @@ body{
         <div class="photos">
 
             <img
+            id="photo"
             src="images/Slide1.jpg"
             alt="Club Photo">
 
@@ -202,12 +200,61 @@ body{
     <div class="poster">
 
         <img
+        id="poster"
         src="posters/Christmas Social.jpg"
         alt="Poster">
 
     </div>
 
 </div>
+
+<script>
+
+/* CLUB PHOTOS */
+
+const photos = [
+    "images/Slide1.jpg",
+    "images/PerranvNewquay.jpg"
+];
+
+let photoIndex = 0;
+
+setInterval(() => {
+
+    photoIndex++;
+
+    if (photoIndex >= photos.length) {
+        photoIndex = 0;
+    }
+
+    document.getElementById("photo").src =
+        photos[photoIndex];
+
+}, 10000);
+
+/* POSTERS */
+
+const posters = [
+    "posters/Christmas Social.jpg",
+    "posters/Mulled Wine.PNG"
+];
+
+let posterIndex = 0;
+
+setInterval(() => {
+
+    posterIndex++;
+
+    if (posterIndex >= posters.length) {
+        posterIndex = 0;
+    }
+
+    document.getElementById("poster").src =
+        posters[posterIndex];
+
+}, 15000);
+
+</script>
 
 </body>
 </html>
