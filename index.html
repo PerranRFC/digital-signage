@@ -1,116 +1,204 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Perran RFC Digital Signage</title>
 
 <style>
 
-body{
+*{
     margin:0;
-    background:#111;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0b3d2e;
     color:white;
     font-family:Arial, sans-serif;
     overflow:hidden;
 }
 
 .container{
-    display:flex;
     height:100vh;
+    display:grid;
+
+    grid-template-columns:60% 40%;
+
+    grid-template-rows:
+    12%
+    12%
+    76%;
+
+    grid-template-areas:
+    "header poster"
+    "match  poster"
+    "main   poster";
 }
 
-/* LEFT COLUMN */
-
-.left-column{
-    width:35%;
-    display:flex;
-    flex-direction:column;
-}
+/* HEADER */
 
 .header{
-    height:20%;
-    background:#333;
+    grid-area:header;
+    background:#003b5c;
+    display:flex;
+    align-items:center;
+    padding:15px;
+    border-bottom:2px solid gold;
+}
+
+.logo{
+    height:80px;
+    margin-right:20px;
+}
+
+.title{
+    font-size:2.2rem;
+    font-weight:bold;
+}
+
+/* MATCH */
+
+.match{
+    grid-area:match;
+    background:#0d5d1f;
+    color:yellow;
     display:flex;
     justify-content:center;
     align-items:center;
-}
-
-.header img{
-    max-width:90%;
-    max-height:90%;
-}
-
-.news{
-    height:60%;
-    background:#1f1f1f;
-    padding:10px;
-    box-sizing:border-box;
-}
-
-.sponsors{
-    height:20%;
-    background:#2a2a2a;
-    padding:10px;
-    box-sizing:border-box;
-}
-
-.news img,
-.sponsors img{
-    width:100%;
-    height:calc(100% - 40px);
-    object-fit:contain;
-}
-
-h2{
-    margin-top:0;
     text-align:center;
-    color:#f0c040;
+    font-size:2rem;
+    font-weight:bold;
+    padding:10px;
 }
 
-/* POSTER AREA */
+/* RIGHT POSTER */
 
-.poster-area{
-    width:65%;
+.poster{
+    grid-area:poster;
     background:#111;
-    display:flex;
-    justify-content:flex-start;
-    align-items:center;
     overflow:hidden;
 }
 
-.poster{
-    height:100vh;
-    width:auto;
+.poster img{
+    width:100%;
+    height:100%;
     object-fit:contain;
 }
 
+/* LOWER LEFT AREA */
+
+.main{
+    grid-area:main;
+
+    display:grid;
+
+    grid-template-columns:70% 30%;
+    height:100%;
+}
+
+/* PHOTO AREA */
+
+.photos{
+    background:#222;
+    overflow:hidden;
+}
+
+.photos img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* NEWS AREA */
+
+.news{
+    background:#145a32;
+    padding:20px;
+    border-left:2px solid gold;
+}
+
+.news h2{
+    color:yellow;
+    margin-bottom:20px;
+}
+
+.news ul{
+    list-style:none;
+}
+
+.news li{
+    margin-bottom:15px;
+    font-size:1.3rem;
+}
+
 </style>
+
 </head>
 
 <body>
 
 <div class="container">
 
-<div class="left-column">
-
 <div class="header">
-<img src="images/perranporth rugby Logo no background.png">
+
+<img
+src="images/perranporth rugby Logo no background.png"
+class="logo">
+
+<div class="title">
+PERRANPORTH RFC
+</div>
+
+</div>
+
+<div class="match">
+
+Next Up Perranporth v Newquay Hornets
+<br>
+Kick Off 2:30 PM
+
+</div>
+
+<div class="main">
+
+<div class="photos">
+
+<img
+src="images/Slide1.jpg"
+alt="Club Photo">
+
 </div>
 
 <div class="news">
-<h2>Club News & Events</h2>
-<img src="club-news-events/PerranvNewquay.jpg">
+
+<h2>NEWS & EVENTS</h2>
+
+<ul>
+
+<li>Christmas Social</li>
+
+<li>Club Lottery Draw</li>
+
+<li>Youth Training Wednesday</li>
+
+<li>Volunteers Required</li>
+
+<li>Upcoming Fixtures</li>
+
+</ul>
+
 </div>
 
-<div class="sponsors">
-<h2>Sponsors</h2>
-<img src="sponsors/Sponsors.jpg">
 </div>
 
-</div>
+<div class="poster">
 
-<div class="poster-area">
-
-<img class="poster" src="posters/Christmas Social.jpg">
+<img
+src="posters/Christmas Social.jpg"
+alt="Poster">
 
 </div>
 
