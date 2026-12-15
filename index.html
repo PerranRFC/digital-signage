@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Perran RFC Digital Signage</title>
+<title>PERRAN RFC Digital Signage</title>
 
 <style>
 
@@ -15,7 +13,7 @@
 }
 
 body{
-    background:#0b3d2e;
+    background:#0d5d1f;
     color:white;
     font-family:Arial, sans-serif;
     overflow:hidden;
@@ -23,6 +21,7 @@ body{
 
 .container{
     height:100vh;
+
     display:grid;
 
     grid-template-columns:60% 40%;
@@ -34,8 +33,11 @@ body{
 
     grid-template-areas:
     "header poster"
-    "match  poster"
-    "main   poster";
+    "match poster"
+    "main poster";
+
+    gap:2px;
+    background:gold;
 }
 
 /* HEADER */
@@ -46,7 +48,6 @@ body{
     display:flex;
     align-items:center;
     padding:15px;
-    border-bottom:2px solid gold;
 }
 
 .logo{
@@ -60,23 +61,75 @@ body{
     color:#ffd700;
 }
 
-/* MATCH */
+/* MATCH BANNER */
 
 .match{
     grid-area:match;
     background:#0d5d1f;
-    color:yellow;
+    color:#ffd700;
+
     display:flex;
     justify-content:center;
     align-items:center;
+
     text-align:center;
     font-size:2rem;
     font-weight:bold;
+
     padding:10px;
 }
 
-/* RIGHT POSTER */
-    
+/* MAIN LOWER AREA */
+
+.main{
+    grid-area:main;
+
+    display:grid;
+
+    grid-template-columns:70% 30%;
+
+    background:gold;
+
+    gap:2px;
+}
+
+/* CLUB PHOTOS */
+
+.photos{
+    background:#0d5d1f;
+    overflow:hidden;
+}
+
+.photos img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* NEWS */
+
+.news{
+    background:#145a32;
+    padding:20px;
+}
+
+.news h2{
+    color:#ffd700;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.news ul{
+    list-style:none;
+}
+
+.news li{
+    margin-bottom:15px;
+    font-size:1.3rem;
+}
+
+/* POSTER */
+
 .poster{
     grid-area:poster;
     background:#0d5d1f;
@@ -89,51 +142,6 @@ body{
     object-fit:contain;
 }
 
-/* LOWER LEFT AREA */
-
-.main{
-    grid-area:main;
-
-    display:grid;
-
-    grid-template-columns:70% 30%;
-    height:100%;
-}
-
-/* PHOTO AREA */
-
-.photos{
-    background:#0d5d1f;
-    overflow:hidden;
-}
-.photos img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-/* NEWS AREA */
-
-.news{
-    background:#145a32;
-    padding:20px;
-    border-left:2px solid gold;
-}
-
-.news h2{
-    color:yellow;
-    margin-bottom:20px;
-}
-
-.news ul{
-    list-style:none;
-}
-
-.news li{
-    margin-bottom:15px;
-    font-size:1.3rem;
-}
-
 </style>
 
 </head>
@@ -142,66 +150,62 @@ body{
 
 <div class="container">
 
-<div class="header">
+    <div class="header">
 
-<img
-src="images/perranporth rugby Logo no background.png"
-class="logo">
+        <img
+        src="images/perranporth rugby Logo no background.png"
+        class="logo">
 
-<div class="title">
-PERRANPORTH RFC
-</div>
+        <div class="title">
+            PERRANPORTH RFC
+        </div>
 
-</div>
+    </div>
 
-<div class="match">
+    <div class="match">
 
-Next Up Perranporth v Newquay Hornets
-<br>
-Home
-Kick Off 2:30 PM
-  
-</div>
+        <div>
+            NEXT UP<br>
+            PERRANPORTH v NEWQUAY HORNETS<br>
+            HOME<br>
+            KICK OFF 2:30 PM
+        </div>
 
-<div class="main">
+    </div>
 
-<div class="photos">
+    <div class="main">
 
-<img
-src="images/Slide1.jpg"
-alt="Club Photo">
+        <div class="photos">
 
-</div>
+            <img
+            src="images/Slide1.jpg"
+            alt="Club Photo">
 
-<div class="news">
+        </div>
 
-<h2>NEWS & EVENTS</h2>
+        <div class="news">
 
-<ul>
+            <h2>NEWS & EVENTS</h2>
 
-<li>Christmas Social</li>
+            <ul>
+                <li>Christmas Social</li>
+                <li>Club Lottery Draw</li>
+                <li>Youth Training Wednesday</li>
+                <li>Volunteers Required</li>
+                <li>Upcoming Fixtures</li>
+            </ul>
 
-<li>Club Lottery Draw</li>
+        </div>
 
-<li>Youth Training Wednesday</li>
+    </div>
 
-<li>Volunteers Required</li>
+    <div class="poster">
 
-<li>Upcoming Fixtures</li>
+        <img
+        src="posters/Christmas Social.jpg"
+        alt="Poster">
 
-</ul>
-
-</div>
-
-</div>
-
-<div class="poster">
-
-<img
-src="posters/Christmas Social.jpg"
-alt="Poster">
-
-</div>
+    </div>
 
 </div>
 
