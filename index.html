@@ -3,11 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>PERRANPORTH RFC Digital Signage</title>
 
 <style>
-
 *{
     margin:0;
     padding:0;
@@ -17,7 +15,7 @@
 body{
     background:#0d5d1f;
     color:white;
-    font-family:Arial, sans-serif;
+    font-family:Arial,sans-serif;
     overflow:hidden;
 }
 
@@ -38,8 +36,6 @@ body{
     background:gold;
 }
 
-/* HEADER */
-
 .header{
     grid-area:header;
     background:#003b5c;
@@ -59,12 +55,9 @@ body{
     font-weight:bold;
 }
 
-/* MATCH */
-
 .match{
     grid-area:match;
     background:#0d5d1f;
-
     color:#ffd700;
 
     display:flex;
@@ -77,19 +70,16 @@ body{
     font-weight:bold;
 }
 
-/* MAIN AREA */
-
 .main{
     grid-area:main;
 
     display:grid;
+
     grid-template-columns:70% 30%;
 
     gap:2px;
     background:gold;
 }
-
-/* PHOTOS */
 
 .photos{
     background:#0d5d1f;
@@ -101,8 +91,6 @@ body{
     height:100%;
     object-fit:cover;
 }
-
-/* NEWS */
 
 .news{
     background:#0d5d1f;
@@ -124,8 +112,6 @@ body{
     margin-bottom:15px;
 }
 
-/* POSTER */
-
 .poster{
     grid-area:poster;
     background:#0d5d1f;
@@ -137,11 +123,9 @@ body{
     height:100%;
     object-fit:contain;
 }
-
 </style>
 
 </head>
-
 <body>
 
 <div class="container">
@@ -151,7 +135,7 @@ body{
         <img
         src="images/perranporth rugby Logo no background.png"
         class="logo"
-        alt="Perran RFC Logo">
+        alt="Logo">
 
         <div class="title">
             PERRANPORTH RFC
@@ -176,7 +160,7 @@ body{
 
             <img
             id="photo"
-            src="images/Slide1.jpg"
+            src="images/Photo1.jpg"
             alt="Club Photo">
 
         </div>
@@ -210,13 +194,12 @@ body{
 
 <script>
 
-/* CLUB PHOTOS */
-    
+/* CLUB PHOTO SLIDESHOW */
+
 const photos = [
-    "images/TeamPhoto.jpg",
-    "images/ColtsTraining.jpg",
-    "images/PerranvStAgnes.jpg",
-    "images/Clubhouse.jpg"
+    "images/Photo1.jpg",
+    "images/Photo2.jpg",
+    "images/Photo3.jpg"
 ];
 
 let photoIndex = 0;
@@ -225,7 +208,7 @@ setInterval(() => {
 
     photoIndex++;
 
-    if (photoIndex >= photos.length) {
+    if(photoIndex >= photos.length){
         photoIndex = 0;
     }
 
@@ -234,7 +217,7 @@ setInterval(() => {
 
 }, 10000);
 
-/* POSTERS */
+/* POSTER SLIDESHOW */
 
 const posters = [
     "posters/Christmas Social.jpg",
@@ -247,7 +230,7 @@ setInterval(() => {
 
     posterIndex++;
 
-    if (posterIndex >= posters.length) {
+    if(posterIndex >= posters.length){
         posterIndex = 0;
     }
 
