@@ -6,6 +6,13 @@
 <title>PERRANPORTH RFC Digital Signage</title>
 
 <style>
+:root{
+    --fir-green:#26392F;
+    --deep-fir:#1C2C24;
+    --ivory:#F5F5F0;
+    --club-gold:#F6B600;
+}
+
 *{
     margin:0;
     padding:0;
@@ -13,8 +20,8 @@
 }
 
 body{
-    background:#0d5d1f;
-    color:white;
+    background:var(--fir-green);
+    color:var(--ivory);
     font-family:Arial,sans-serif;
     overflow:hidden;
 }
@@ -33,12 +40,12 @@ body{
     "main poster";
 
     gap:2px;
-    background:gold;
+    background:var(--club-gold);
 }
 
 .header{
     grid-area:header;
-    background:#003b5c;
+    background:var(--deep-fir);
     display:flex;
     align-items:center;
     padding:15px;
@@ -50,15 +57,15 @@ body{
 }
 
 .title{
-    color:#ffd700;
+    color:var(--ivory);
     font-size:2.2rem;
     font-weight:bold;
 }
 
 .match{
     grid-area:match;
-    background:#0d5d1f;
-    color:#ffd700;
+    background:var(--fir-green);
+    color:var(--ivory);
 
     display:flex;
     justify-content:center;
@@ -70,6 +77,10 @@ body{
     font-weight:bold;
 }
 
+.match .highlight{
+    color:var(--club-gold);
+}
+
 .main{
     grid-area:main;
 
@@ -78,11 +89,11 @@ body{
     grid-template-columns:70% 30%;
 
     gap:2px;
-    background:gold;
+    background:var(--club-gold);
 }
 
 .photos{
-    background:#0d5d1f;
+    background:var(--fir-green);
     overflow:hidden;
 }
 
@@ -93,12 +104,12 @@ body{
 }
 
 .news{
-    background:#0d5d1f;
+    background:var(--fir-green);
     padding:20px;
 }
 
 .news h2{
-    color:#ffd700;
+    color:var(--club-gold);
     text-align:center;
     margin-bottom:20px;
 }
@@ -108,13 +119,14 @@ body{
 }
 
 .news li{
+    color:var(--ivory);
     font-size:1.3rem;
     margin-bottom:15px;
 }
 
 .poster{
     grid-area:poster;
-    background:#0d5d1f;
+    background:var(--fir-green);
     overflow:hidden;
 }
 
@@ -146,10 +158,10 @@ body{
     <div class="match">
 
         <div>
-            NEXT UP<br>
+            <span class="highlight">NEXT UP</span><br>
             PERRANPORTH v NEWQUAY HORNETS<br>
             HOME<br>
-            KICK OFF 2:30 PM
+            <span class="highlight">KICK OFF 2:30 PM</span>
         </div>
 
     </div>
@@ -167,7 +179,7 @@ body{
 
         <div class="news">
 
-            <h2>NEWS & EVENTS</h2>
+            <h2>NEWS &amp; EVENTS</h2>
 
             <ul>
                 <li>Christmas Social</li>
