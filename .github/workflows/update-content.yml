@@ -1,0 +1,37 @@
+name: Update Digital Signage Content
+
+on:
+  push:
+    paths:
+      - 'images/**'
+      - 'posters/**'
+      - 'sponsors/**'
+      - 'club-news-events/**'
+      - 'header-images/**'
+      - 'generate-images.py'
+      - '.github/workflows/update-content.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-content:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Generate content list
+        run: python3 generate-images.py
+
+      - name: Save updated content list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Automatically update signage content"
+            git push
+          fi
