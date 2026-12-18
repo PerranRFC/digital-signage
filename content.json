@@ -1,0 +1,38 @@
+{
+  "images": {
+    "images": [
+      "images/1.png",
+      "images/2.png",
+      "images/selection.jpg",
+      "images/team.jpg"
+    ],
+    "text": []
+  },
+  "posters": {
+    "images": [
+      "posters/Christmas Social.jpg",
+      "posters/Mulled Wine.PNG",
+      "posters/New Years Eve Party.jpg"
+    ],
+    "text": []
+  },
+  "sponsors": {
+    "images": [
+      "sponsors/New Years Eve Party.jpg",
+      "sponsors/Sponsors Here.jpg"
+    ],
+    "text": []
+  },
+  "club-news-events": {
+    "images": [
+      "club-news-events/PerranvNewquay.jpg"
+    ],
+    "text": []
+  },
+  "header-images": {
+    "images": [
+      "header-images/IMG_1309.JPG"
+    ],
+    "text": []
+  }
+}
