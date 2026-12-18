@@ -172,7 +172,7 @@ body{
 
             <img
             id="photo"
-           src="images/1.png"
+            src="images/1.png"
             alt="Club Photo">
 
         </div>
@@ -206,18 +206,91 @@ body{
 
 <script>
 
-/* CLUB PHOTO SLIDESHOW */
+/* AUTOMATIC DIGITAL SIGNAGE CONTENT */
 
-const photos = [
-    "images/1.png",
-    "images/2.png",
-    "images/selection.jpg",
-    "images/team.jpg"
-];
+let photos = [];
+let posters = [];
 
 let photoIndex = 0;
+let posterIndex = 0;
 
-setInterval(() => {
+const photoElement = document.getElementById("photo");
+const posterElement = document.getElementById("poster");
+
+/* LOAD IMAGE LISTS FROM CONTENT.JSON */
+
+async function loadContent(){
+
+    try{
+
+        const response = await fetch("content.json", {
+            cache: "no-store"
+        });
+
+        if(!response.ok){
+            throw new Error("Unable to load content.json");
+        }
+
+        const content = await response.json();
+
+        /* CLUB PHOTOGRAPHS */
+
+        const newPhotos = (content.images?.images || [])
+            .filter(file => !file.toLowerCase().includes("logo"));
+
+        /* POSTERS */
+
+        const newPosters = content.posters?.images || [];
+
+        /* UPDATE PHOTOGRAPHS */
+
+        if(JSON.stringify(newPhotos) !== JSON.stringify(photos)){
+
+            photos = newPhotos;
+            photoIndex = 0;
+
+            if(photos.length > 0){
+                photoElement.src = encodeURI(photos[0]);
+                photoElement.style.display = "block";
+            }else{
+                photoElement.removeAttribute("src");
+                photoElement.style.display = "none";
+            }
+
+        }
+
+        /* UPDATE POSTERS */
+
+        if(JSON.stringify(newPosters) !== JSON.stringify(posters)){
+
+            posters = newPosters;
+            posterIndex = 0;
+
+            if(posters.length > 0){
+                posterElement.src = encodeURI(posters[0]);
+                posterElement.style.display = "block";
+            }else{
+                posterElement.removeAttribute("src");
+                posterElement.style.display = "none";
+            }
+
+        }
+
+    }catch(error){
+
+        console.error("Content loading error:", error);
+
+    }
+
+}
+
+/* CLUB PHOTO SLIDESHOW */
+
+function rotatePhotos(){
+
+    if(photos.length < 2){
+        return;
+    }
 
     photoIndex++;
 
@@ -225,22 +298,17 @@ setInterval(() => {
         photoIndex = 0;
     }
 
-    document.getElementById("photo").src =
-        photos[photoIndex];
+    photoElement.src = encodeURI(photos[photoIndex]);
 
-}, 10000);
+}
 
 /* POSTER SLIDESHOW */
 
-const posters = [
-    "posters/Christmas Social.jpg",
-    "posters/Mulled Wine.PNG",
-    "posters/New Years Eve Party.jpg"
-];
+function rotatePosters(){
 
-let posterIndex = 0;
-
-setInterval(() => {
+    if(posters.length < 2){
+        return;
+    }
 
     posterIndex++;
 
@@ -248,10 +316,25 @@ setInterval(() => {
         posterIndex = 0;
     }
 
-    document.getElementById("poster").src =
-        posters[posterIndex];
+    posterElement.src = encodeURI(posters[posterIndex]);
 
-}, 15000);
+}
+
+/* START AUTOMATIC CONTENT */
+
+loadContent();
+
+/* CHANGE CLUB PHOTO EVERY 10 SECONDS */
+
+setInterval(rotatePhotos, 10000);
+
+/* CHANGE POSTER EVERY 15 SECONDS */
+
+setInterval(rotatePosters, 15000);
+
+/* CHECK FOR NEW CONTENT EVERY 60 SECONDS */
+
+setInterval(loadContent, 60000);
 
 </script>
 
