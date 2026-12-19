@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>PERRANPORTH RFC Digital Signage</title>
 
 <style>
+
 :root{
     --fir-green:#26392F;
     --deep-fir:#1C2C24;
@@ -43,6 +46,8 @@ body{
     background:var(--club-gold);
 }
 
+/* HEADER */
+
 .header{
     grid-area:header;
     background:var(--fir-green);
@@ -61,6 +66,8 @@ body{
     font-size:2.2rem;
     font-weight:bold;
 }
+
+/* NEXT MATCH */
 
 .match{
     grid-area:match;
@@ -81,6 +88,8 @@ body{
     color:var(--club-gold);
 }
 
+/* MAIN CONTENT */
+
 .main{
     grid-area:main;
 
@@ -92,9 +101,12 @@ body{
     background:var(--club-gold);
 }
 
+/* CLUB PHOTOGRAPHS */
+
 .photos{
     background:var(--fir-green);
     overflow:hidden;
+    position:relative;
 }
 
 .photos img{
@@ -102,6 +114,8 @@ body{
     height:100%;
     object-fit:cover;
 }
+
+/* NEWS */
 
 .news{
     background:var(--fir-green);
@@ -124,10 +138,13 @@ body{
     margin-bottom:15px;
 }
 
+/* POSTERS */
+
 .poster{
     grid-area:poster;
     background:var(--fir-green);
     overflow:hidden;
+    position:relative;
 }
 
 .poster img{
@@ -135,12 +152,37 @@ body{
     height:100%;
     object-fit:contain;
 }
+
+/* CROSSFADE SLIDESHOW */
+
+.slideshow-image{
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+}
+
+.slideshow-current{
+    z-index:1;
+}
+
+.slideshow-next{
+    z-index:2;
+    opacity:0;
+    transition:opacity 1.5s ease-in-out;
+}
+
 </style>
 
 </head>
+
 <body>
 
 <div class="container">
+
+    <!-- HEADER -->
 
     <div class="header">
 
@@ -155,6 +197,8 @@ body{
 
     </div>
 
+    <!-- NEXT MATCH -->
+
     <div class="match">
 
         <div>
@@ -166,16 +210,28 @@ body{
 
     </div>
 
+    <!-- MAIN CONTENT -->
+
     <div class="main">
+
+        <!-- CLUB PHOTOGRAPHS -->
 
         <div class="photos">
 
             <img
-            id="photo"
+            id="photo-current"
+            class="slideshow-image slideshow-current"
             src="images/1.png"
             alt="Club Photo">
 
+            <img
+            id="photo-next"
+            class="slideshow-image slideshow-next"
+            alt="Next Club Photo">
+
         </div>
+
+        <!-- NEWS AND EVENTS -->
 
         <div class="news">
 
@@ -193,12 +249,20 @@ body{
 
     </div>
 
+    <!-- POSTERS -->
+
     <div class="poster">
 
         <img
-        id="poster"
+        id="poster-current"
+        class="slideshow-image slideshow-current"
         src="posters/Christmas Social.jpg"
         alt="Poster">
+
+        <img
+        id="poster-next"
+        class="slideshow-image slideshow-next"
+        alt="Next Poster">
 
     </div>
 
@@ -206,26 +270,180 @@ body{
 
 <script>
 
-/* AUTOMATIC DIGITAL SIGNAGE CONTENT */
+/* DIGITAL SIGNAGE AUTOMATIC CONTENT */
 
-let photos = [];
-let posters = [];
+/* SLIDESHOW SETTINGS */
 
-let photoIndex = 0;
-let posterIndex = 0;
+const PHOTO_INTERVAL = 10000;
+const POSTER_INTERVAL = 15000;
+const FADE_DURATION = 1500;
+const CONTENT_REFRESH = 60000;
 
-const photoElement = document.getElementById("photo");
-const posterElement = document.getElementById("poster");
+/* CREATE SLIDESHOW CONTROLLERS */
 
-/* LOAD IMAGE LISTS FROM CONTENT.JSON */
+function createSlideshow(currentId, nextId){
+
+    return {
+        current:document.getElementById(currentId),
+        next:document.getElementById(nextId),
+        images:[],
+        index:0,
+        busy:false,
+        version:0
+    };
+
+}
+
+const photoShow = createSlideshow(
+    "photo-current",
+    "photo-next"
+);
+
+const posterShow = createSlideshow(
+    "poster-current",
+    "poster-next"
+);
+
+/* PRELOAD AN IMAGE */
+
+async function preloadImage(file){
+
+    const image = new Image();
+
+    image.src = encodeURI(file);
+
+    await image.decode();
+
+    return image.src;
+
+}
+
+/* SET INITIAL IMAGE */
+
+function setFirstImage(show, files){
+
+    show.version++;
+
+    show.images = files;
+
+    show.index = 0;
+    show.busy = false;
+
+    show.next.style.transition = "none";
+    show.next.style.opacity = "0";
+    show.next.removeAttribute("src");
+
+    if(files.length > 0){
+
+        show.current.src = encodeURI(files[0]);
+        show.current.style.display = "block";
+
+    }else{
+
+        show.current.removeAttribute("src");
+        show.current.style.display = "none";
+
+    }
+
+}
+
+/* SMOOTH CROSSFADE */
+
+async function rotateSlideshow(show){
+
+    if(show.images.length < 2 || show.busy){
+        return;
+    }
+
+    show.busy = true;
+
+    const version = show.version;
+
+    const nextIndex =
+        (show.index + 1) % show.images.length;
+
+    const nextFile = show.images[nextIndex];
+
+    try{
+
+        /* LOAD NEXT IMAGE BEFORE TRANSITION */
+
+        const loadedSource =
+            await preloadImage(nextFile);
+
+        if(version !== show.version){
+            return;
+        }
+
+        /* PREPARE NEXT IMAGE */
+
+        show.next.style.transition = "none";
+        show.next.style.opacity = "0";
+
+        show.next.src = loadedSource;
+
+        /* ALLOW BROWSER TO APPLY STARTING STATE */
+
+        void show.next.offsetWidth;
+
+        /* START THE CROSSFADE */
+
+        show.next.style.transition =
+            "opacity 1.5s ease-in-out";
+
+        show.next.style.opacity = "1";
+
+        /* WAIT FOR TRANSITION TO FINISH */
+
+        await new Promise(resolve =>
+            setTimeout(resolve, FADE_DURATION)
+        );
+
+        if(version !== show.version){
+            return;
+        }
+
+        /* MAKE NEXT IMAGE THE CURRENT IMAGE */
+
+        show.current.src = loadedSource;
+
+        show.index = nextIndex;
+
+        /* RESET TRANSITION LAYER */
+
+        show.next.style.transition = "none";
+        show.next.style.opacity = "0";
+
+        show.next.removeAttribute("src");
+
+    }catch(error){
+
+        console.error(
+            "Slideshow image error:",
+            nextFile,
+            error
+        );
+
+    }finally{
+
+        if(version === show.version){
+            show.busy = false;
+        }
+
+    }
+
+}
+
+/* LOAD CONTENT FROM JSON */
 
 async function loadContent(){
 
     try{
 
-        const response = await fetch("content.json", {
-            cache: "no-store"
-        });
+        const response = await fetch(
+            "content.json",
+            {cache:"no-store"}
+        );
 
         if(!response.ok){
             throw new Error("Unable to load content.json");
@@ -235,106 +453,77 @@ async function loadContent(){
 
         /* CLUB PHOTOGRAPHS */
 
-        const newPhotos = (content.images?.images || [])
-            .filter(file => !file.toLowerCase().includes("logo"));
+        const newPhotos =
+            (content.images?.images || [])
+            .filter(file =>
+                !file.toLowerCase().includes("logo")
+            );
 
         /* POSTERS */
 
-        const newPosters = content.posters?.images || [];
+        const newPosters =
+            content.posters?.images || [];
 
-        /* UPDATE PHOTOGRAPHS */
+        /* CHECK FOR CHANGES TO PHOTOGRAPHS */
 
-        if(JSON.stringify(newPhotos) !== JSON.stringify(photos)){
+        if(
+            JSON.stringify(newPhotos) !==
+            JSON.stringify(photoShow.images)
+        ){
 
-            photos = newPhotos;
-            photoIndex = 0;
-
-            if(photos.length > 0){
-                photoElement.src = encodeURI(photos[0]);
-                photoElement.style.display = "block";
-            }else{
-                photoElement.removeAttribute("src");
-                photoElement.style.display = "none";
-            }
+            setFirstImage(photoShow,newPhotos);
 
         }
 
-        /* UPDATE POSTERS */
+        /* CHECK FOR CHANGES TO POSTERS */
 
-        if(JSON.stringify(newPosters) !== JSON.stringify(posters)){
+        if(
+            JSON.stringify(newPosters) !==
+            JSON.stringify(posterShow.images)
+        ){
 
-            posters = newPosters;
-            posterIndex = 0;
-
-            if(posters.length > 0){
-                posterElement.src = encodeURI(posters[0]);
-                posterElement.style.display = "block";
-            }else{
-                posterElement.removeAttribute("src");
-                posterElement.style.display = "none";
-            }
+            setFirstImage(posterShow,newPosters);
 
         }
 
     }catch(error){
 
-        console.error("Content loading error:", error);
+        console.error(
+            "Content loading error:",
+            error
+        );
 
     }
 
 }
 
-/* CLUB PHOTO SLIDESHOW */
-
-function rotatePhotos(){
-
-    if(photos.length < 2){
-        return;
-    }
-
-    photoIndex++;
-
-    if(photoIndex >= photos.length){
-        photoIndex = 0;
-    }
-
-    photoElement.src = encodeURI(photos[photoIndex]);
-
-}
-
-/* POSTER SLIDESHOW */
-
-function rotatePosters(){
-
-    if(posters.length < 2){
-        return;
-    }
-
-    posterIndex++;
-
-    if(posterIndex >= posters.length){
-        posterIndex = 0;
-    }
-
-    posterElement.src = encodeURI(posters[posterIndex]);
-
-}
-
-/* START AUTOMATIC CONTENT */
+/* START AUTOMATIC CONTENT SYSTEM */
 
 loadContent();
 
-/* CHANGE CLUB PHOTO EVERY 10 SECONDS */
+/* ROTATE CLUB PHOTOGRAPHS */
 
-setInterval(rotatePhotos, 10000);
+setInterval(() => {
 
-/* CHANGE POSTER EVERY 15 SECONDS */
+    rotateSlideshow(photoShow);
 
-setInterval(rotatePosters, 15000);
+}, PHOTO_INTERVAL);
 
-/* CHECK FOR NEW CONTENT EVERY 60 SECONDS */
+/* ROTATE POSTERS */
 
-setInterval(loadContent, 60000);
+setInterval(() => {
+
+    rotateSlideshow(posterShow);
+
+}, POSTER_INTERVAL);
+
+/* CHECK FOR NEW CONTENT */
+
+setInterval(() => {
+
+    loadContent();
+
+}, CONTENT_REFRESH);
 
 </script>
 
